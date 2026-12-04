@@ -108,7 +108,9 @@ Luego se probó una versión que no estaba guardada en el registro. La nueva cop
 
 Se publicó el proyecto en GitHub y se preparó una automatización para construir y publicar nuevas versiones de la API. También se creó en AWS el permiso para que GitHub pueda realizar ese trabajo sin guardar claves permanentes.
 
-Se ajustó el permiso para que coincida con la identidad que GitHub presenta a AWS. La siguiente ejecución permitirá comprobar la construcción, publicación y actualización automática de la API. Falta guardar una captura cuando el proceso termine correctamente.
+Se corrigió el permiso entre GitHub y AWS. La automatización terminó correctamente: preparó una nueva imagen de la API, la guardó en el registro de AWS y actualizó la aplicación. Al finalizar, las dos copias de la API estaban listas.
+
+![Automatización de GitHub completada correctamente](evidencias/fase-9-actions-exitoso.png)
 
 Se habilitó el envío de registros de la aplicación a CloudWatch. Falta agregar una captura de esos registros en la consola de AWS.
 
