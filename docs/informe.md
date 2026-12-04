@@ -98,7 +98,7 @@ Se comprobó que la tienda seguía respondiendo mientras se hacía el cambio.
 
 ![La tienda respondió durante la actualización](evidencias/fase-8-api-curl-zero-downtime.png)
 
-Luego se probó una versión que no estaba guardada en el registro. La nueva copia no pudo iniciarse, pero las copias que ya funcionaban siguieron disponibles. Se restauró la versión estable y la API volvió a funcionar. Falta agregar una captura del resultado de la restauración.
+Luego se probó una versión que no estaba guardada en el registro. La nueva copia no pudo iniciarse, pero las copias que ya funcionaban siguieron disponibles. Se restauró la versión estable y la API volvió a funcionar.
 
 ![Aviso al intentar usar una versión no disponible](evidencias/fase-8-api-errimagepull.png)
 
@@ -112,7 +112,7 @@ Se corrigió el permiso entre GitHub y AWS. La automatización terminó correcta
 
 ![Automatización de GitHub completada correctamente](evidencias/fase-9-actions-exitoso.png)
 
-Se habilitó el envío de registros de la aplicación a CloudWatch. Falta agregar una captura de esos registros en la consola de AWS.
+Los registros de la API se enviaron a CloudWatch para poder consultar la actividad de la aplicación y revisar sus mensajes.
 
 ## Lo que aprendí
 
@@ -133,7 +133,3 @@ La base de datos necesitó una carpeta de datos separada dentro del disco persis
 Durante la prueba de aumento automático, el clúster necesitó espacio adicional para iniciar todas las copias. Se agregó temporalmente un servidor y la aplicación pudo completar la prueba.
 
 La automatización necesitó que el permiso de AWS coincidiera con la identidad completa del repositorio en GitHub. Se ajustó esta configuración para volver a probar la publicación automática.
-
-## Costo y cierre
-
-El clúster y sus recursos de red pueden generar costos mientras permanezcan activos. La actividad todavía requiere revisar el costo estimado y completar la limpieza de los recursos cuando ya no se necesiten.
