@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andes Market</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; }
+    input, button { font-size: 1rem; padding: 8px; margin: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Andes Market</h1>
+  <form id="form">
+    <input id="name" placeholder="Producto" required>
+    <input id="price" type="number" step="0.01" placeholder="Precio" required>
+    <button>Crear producto</button>
+  </form>
+  <h2>Catálogo</h2>
+  <ul id="products"></ul>
+  <script>
+    async function load() {
+      const response = await fetch("/api/products");
+      const data = await response.json();
+      document.querySelector("#products").innerHTML =
+        data.products.map(p => `<li>${p.name} - S/ ${p.price}</li>`).join("");
+    }
+    document.querySelector("#form").addEventListener("submit", async event => {
+      event.preventDefault();
+      await fetch("/api/products", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          name: document.querySelector("#name").value,
+          price: document.querySelector("#price").value
+        })
+      });
+      event.target.reset();
+      load();
+    });
+    load();
+  </script>
+</body>
+</html>
