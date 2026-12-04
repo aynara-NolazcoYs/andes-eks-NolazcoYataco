@@ -27,6 +27,8 @@ node_instance_type  = "t3.small" # o c7i-flex.large si está disponible
 student             = "NolazcoYataco"
 github_owner        = "aynara-NolazcoYs"
 github_repo         = "andes-eks-NolazcoYataco"
+github_owner_id     = "207106717"
+github_repo_id      = "1483001521"
 ```
 
 Configure una cuenta nueva de AWS con un Budget antes de desplegar.
@@ -45,9 +47,11 @@ Para habilitar el pipeline OIDC, define el propietario y repositorio de GitHub e
 ```hcl
 github_owner = "aynara-NolazcoYs"
 github_repo  = "andes-eks-NolazcoYataco"
+github_owner_id = "207106717"
+github_repo_id  = "1483001521"
 ```
 
-Aplica Terraform y obtén el ARN del rol:
+Los identificadores numéricos son necesarios porque GitHub los incluye en la identidad OIDC que AWS valida. Aplica Terraform y obtén el ARN del rol:
 
 ```bash
 terraform -chdir=infra apply

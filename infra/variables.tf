@@ -42,3 +42,15 @@ variable "github_repo" {
   type        = string
   default     = ""
 }
+
+variable "github_owner_id" {
+  description = "Numeric GitHub owner ID used in the OIDC subject"
+  type        = string
+  default     = "207106717"
+}
+
+variable "github_repo_id" {
+  description = "Numeric GitHub repository ID used in the OIDC subject"
+  type        = string
+  default     = "1483001521"
+}

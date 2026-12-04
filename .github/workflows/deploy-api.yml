@@ -6,6 +6,8 @@ on:
     paths:
       - "apps/api/**"
       - "k8s/api.yaml"
+      - "infra/iam.tf"
+      - "infra/variables.tf"
       - ".github/workflows/deploy-api.yml"
 
 permissions:

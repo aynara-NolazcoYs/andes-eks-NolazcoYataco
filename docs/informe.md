@@ -108,7 +108,7 @@ Luego se probó una versión que no estaba guardada en el registro. La nueva cop
 
 Se publicó el proyecto en GitHub y se preparó una automatización para construir y publicar nuevas versiones de la API. También se creó en AWS el permiso para que GitHub pueda realizar ese trabajo sin guardar claves permanentes.
 
-La primera ejecución de la automatización no pudo conectarse a AWS porque todavía faltan agregar los datos de acceso requeridos en la configuración privada del repositorio. Por eso, la publicación automática aún no está comprobada y falta guardar una captura de una ejecución exitosa.
+Se ajustó el permiso para que coincida con la identidad que GitHub presenta a AWS. La siguiente ejecución permitirá comprobar la construcción, publicación y actualización automática de la API. Falta guardar una captura cuando el proceso termine correctamente.
 
 Se habilitó el envío de registros de la aplicación a CloudWatch. Falta agregar una captura de esos registros en la consola de AWS.
 
@@ -130,7 +130,7 @@ La base de datos necesitó una carpeta de datos separada dentro del disco persis
 
 Durante la prueba de aumento automático, el clúster necesitó espacio adicional para iniciar todas las copias. Se agregó temporalmente un servidor y la aplicación pudo completar la prueba.
 
-La primera ejecución automática desde GitHub no logró autenticarse en AWS. Falta completar la configuración privada del repositorio y volver a ejecutar la prueba.
+La automatización necesitó que el permiso de AWS coincidiera con la identidad completa del repositorio en GitHub. Se ajustó esta configuración para volver a probar la publicación automática.
 
 ## Costo y cierre
 
